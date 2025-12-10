@@ -1,0 +1,760 @@
+/* Base Variables */
+:root {
+    --primary: 5 97% 65%;
+    --primary-color: hsl(5, 97%, 65%);
+
+    /* Light Mode Default */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    
+    /* slate-900 */
+    --muted: 210 40% 96.1%;
+    /* slate-100 */
+    --muted-foreground: 215.4 16.3% 46.9%;
+    /* slate-500 */
+    --card: 0 0% 100%;
+    --border: 214.3 31.8% 91.4%;
+    /* slate-200 */
+}
+
+/* Dark Mode Overrides */
+html.dark {
+    --background: 222 47% 11%;
+    /* slate-900 */
+    --foreground: 210 40% 98%;
+    /* slate-50 */
+    --muted: 217.2 32.6% 17.5%;
+    /* slate-800 */
+    --muted-foreground: 215 20.2% 65.1%;
+    /* slate-400 */
+    --card: 222 47% 11%;
+    --border: 217.2 32.6% 17.5%;
+    /* slate-800 */
+}
+
+/* Native Smooth Scroll restored */
+html {
+    scroll-behavior: smooth;
+}
+
+*::selection {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* Hide default cursor on desktop since we have custom one, but show on touch via media query in JS usually, or just CSS pointer-events */
+    cursor: default;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* On desktop, hide default cursor to show custom one */
+@media (min-width: 768px) {
+    body {
+        cursor: none;
+    }
+}
+
+#bgCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: block !important;
+    z-index: -1 !important;
+    pointer-events: none;
+}
+
+.bg-grad-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: transparent;
+    pointer-events: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Type effect cursor blink */
+@keyframes blink {
+
+    0%,
+    50%,
+    100% {
+        opacity: 1;
+    }
+
+    25%,
+    75% {
+        opacity: 0;
+    }
+}
+
+.animate-blink {
+    animation: blink 1s infinite;
+}
+
+/* Custom Cursor */
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 100000;
+    /* Ensure it's on top of everything including modals */
+    pointer-events: none;
+    display: none;
+    /* Hidden by default for mobile */
+}
+
+/* Show on desktop */
+@media (min-width: 768px) {
+
+    .cursor-dot,
+    .cursor-outline {
+        display: block;
+    }
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--primary-color);
+}
+
+.cursor-outline {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--primary-color);
+    transition: width .2s, height .2s, background-color .2s;
+}
+
+body.hovering .cursor-outline {
+    width: 48px;
+    height: 48px;
+    background-color: rgba(253, 92, 76, .1);
+    border-color: transparent;
+}
+
+/* Navbar Shine Effect */
+.navbar-shine {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+    /* IMPORTANT */
+}
+
+.navbar-shine::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right,
+            rgba(255, 185, 100, 0) 0%,
+            /* fully transparent */
+            rgba(255, 185, 100, 0.15) 35%,
+            /* very soft orange */
+            rgba(255, 185, 100, 0.25) 50%,
+            /* subtle highlight */
+            rgba(255, 185, 100, 0.15) 65%,
+            rgba(255, 185, 100, 0) 100%);
+    transform: skewX(-25deg);
+    animation: shine-nav 4s ease-in-out infinite;
+    opacity: 1;
+}
+
+/* Dark theme — lighter so it doesn’t overpower */
+html.dark .navbar-shine::after {
+    background: linear-gradient(to right,
+            rgba(255, 185, 100, 0) 0%,
+            rgba(255, 185, 100, 0.08) 40%,
+            rgba(255, 185, 100, 0.12) 50%,
+            rgba(255, 185, 100, 0.08) 60%,
+            rgba(255, 185, 100, 0) 100%);
+}
+
+@keyframes shine-nav {
+    0% {
+        left: -150%;
+    }
+
+    40% {
+        left: 200%;
+    }
+
+    100% {
+        left: 200%;
+    }
+}
+
+/* Animation Utilities - Reduced to avoid conflict with GSAP */
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 10px;
+    z-index: 998;
+    width: 3.5rem;
+    height: 3.5rem;
+    background-color: #25D366;
+    color: white;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    animation: floatUpDown 2.2s ease-in-out infinite;
+}
+
+/* Bowl-like Floating Animation */
+@keyframes floatUpDown {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Back to top button glow */
+#backToTop {
+    position: fixed;
+    bottom: 6px;
+    right: 6px;
+    width: 3.5rem;
+    height: 3.5rem;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    z-index: 999;
+    transition: all 0.3s ease;
+    animation: floatUpDown 2.2s ease-in-out infinite;
+}
+
+
+.glow-btn {
+    box-shadow: 0 0 12px rgba(253, 92, 76, 0.5),
+        0 0 24px rgba(253, 92, 76, 0.3);
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.glow-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 16px rgba(253, 92, 76, 0.7),
+        0 0 32px rgba(253, 92, 76, 0.5);
+}
+
+/* Button Shimmer Effect */
+.shimmer-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    100% {
+        left: 200%;
+    }
+}
+
+/* VS CODE Style Block - Theme Inversion */
+.code-wrapper {
+    position: relative;
+    border-radius: 20px;
+    padding: 0px;
+    overflow: hidden;
+    border: 1px solid;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
+    will-change: transform;
+}
+
+.code-header {
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot.red {
+    background: #ff5f57;
+}
+
+.dot.yellow {
+    background: #ffbd2e;
+}
+
+.dot.green {
+    background: #28c840;
+}
+
+.code-body {
+    padding: 24px;
+    font-family: "Fira Code", monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    overflow-x: auto;
+}
+
+.code-wrapper pre,
+.code-wrapper code {
+    background: transparent !important;
+}
+
+/* Syntax Highlight */
+.c-purple {
+    color: #c792ea;
+}
+
+.c-yellow {
+    color: #ffcb6b;
+}
+
+.c-blue {
+    color: #82aaff;
+}
+
+.c-green {
+    color: #c3e88d;
+}
+
+.c-white {
+    color: #ffffff;
+}
+
+/* Inverted Syntax Highlight for Dark Mode (Code Block is White) */
+.dark .c-purple {
+    color: #9333ea;
+}
+
+.dark .c-yellow {
+    color: #ca8a04;
+}
+
+.dark .c-blue {
+    color: #2563eb;
+}
+
+.code-wrapper:hover {
+    box-shadow: 0 0 30px rgba(99, 102, 241, .35);
+    transition: .3s ease;
+}
+
+/* Bug Badge */
+.bug-badge {
+    position: absolute;
+    bottom: 5px;
+    right: 18px;
+    background: #10b981;
+    /* green-500 */
+    color: white;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 14px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    animation: floatBadge 3s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+/* Project Section Div (Glassmorphism) */
+.projectsectiondiv {
+    position: relative;
+    /* background: rgba(255, 255, 255, 0.65); */
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 20px 10px;
+    /* Reduced for mobile */
+    border-radius: 20px;
+    overflow: visible;
+    /* Important for buttons to not be cut off */
+    transition: background-color 0.3s;
+    will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+    .projectsectiondiv {
+        padding: 40px 20px;
+    }
+}
+
+html.dark .projectsectiondiv {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Embla Carousel Styles */
+.embla {
+    overflow: hidden;
+}
+
+.embla__container {
+    display: flex;
+}
+
+.embla__slide {
+    flex: 0 0 100%;
+    min-width: 0;
+}
+
+/* Service Multi Select Button */
+.service-btn {
+    transition: all 0.2s ease;
+}
+
+.service-btn.selected {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.service-btn .check-icon {
+    display: none;
+}
+
+.service-btn.selected .check-icon {
+    display: inline-block;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hidden {
+    display: none;
+}
+
+/* =========================================
+   NEW EFFECTS: Hero & Portfolio & Tilt
+   ========================================= */
+
+/* Hero Text Gradient Animation */
+.text-gradient-animate {
+    background: linear-gradient(to right,
+            var(--primary-color) 0%,
+            #ff8a00 25%,
+            #e52e71 50%,
+            var(--primary-color) 100%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* Portfolio Card Spotlight & Tilt Effect */
+.portfolio-card-wrapper {
+    position: relative;
+    border-radius: 1rem;
+    overflow: hidden;
+    /* For Spotlight */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* For Tilt 3D */
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    transition: transform 0.1s ease-out;
+    /* Smooth tilt */
+    will-change: transform;
+}
+
+/* The Spotlight Glow */
+.portfolio-card-wrapper::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1rem;
+    background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y),
+            rgba(253, 92, 76, 0.15),
+            transparent 40%);
+    opacity: 0;
+    transition: opacity 0.5s;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Show glow on hover */
+.portfolio-card-wrapper:hover::before {
+    opacity: 1;
+}
+
+/* Border Glow on Hover via ::after */
+.portfolio-card-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 1rem;
+    background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y),
+            rgba(253, 92, 76, 0.4),
+            transparent 40%);
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* In dark mode, adjust transparency */
+html.dark .portfolio-card-wrapper {
+    background: rgba(30, 41, 59, 0.4);
+    /* slate-800 with opacity */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.portfolio-card-wrapper:hover {
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+}
+
+/* Parallax Elements performance */
+[data-speed] {
+    will-change: transform;
+}
+
+/* =========================================
+   REACT LOGO SCROLL CHASER
+   ========================================= */
+#scroll-chaser-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* z-index handled in HTML */
+    overflow: visible;
+}
+
+.react-logo-container {
+    width: 100px;
+    /* Increased size for visibility */
+    height: 100px;
+    position: absolute;
+    /* Start centered in the hero section */
+    top: 30vh;
+    left: 50%;
+    will-change: transform;
+    opacity: 0.15;
+    /* Subtle background effect */
+    filter: drop-shadow(0 0 15px var(--primary-color));
+}
+
+@media (max-width: 768px) {
+    .react-logo-container {
+        width: 60px;
+        height: 60px;
+        top: 25vh;
+    }
+}
+
+.atom {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: spin-atom 10s linear infinite;
+}
+
+.nucleus {
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--primary-color), 0 0 30px var(--primary-color);
+}
+
+.orbit {
+    position: absolute;
+    width: 100%;
+    height: 35%;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--primary-color);
+}
+
+.orbit-1 {
+    transform: rotate(0deg);
+}
+
+.orbit-2 {
+    transform: rotate(60deg);
+}
+
+.orbit-3 {
+    transform: rotate(-60deg);
+}
+
+@keyframes spin-atom {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   PURE CSS SCROLL REVEAL (Non-GSAP)
+   ========================================= */
+.scroll-reveal {
+    opacity: 0;
+    transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+.fade-up {
+    transform: translateY(50px);
+}
+
+.slide-right {
+    transform: translateX(-50px);
+}
+
+.slide-left {
+    transform: translateX(50px);
+}
+
+.scale-up {
+    transform: scale(0.8);
+}
+
+.delay-100 {
+    transition-delay: 100ms;
+}
+
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+.delay-300 {
+    transition-delay: 300ms;
+}
+
+/* Animated Gradient Text */
+.animate-gradient-x {
+    animation: gradient-x 6s linear infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradient-x {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* FAQ Accordion Styles */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.accordion-content.open {
+    /* Height handled by JS or CSS */
+}

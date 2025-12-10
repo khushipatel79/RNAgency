@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="RN Agency - Expert React Native Mobile App Development for iOS & Android. We deliver high-performance apps with modern UI/UX.">
+    <meta property="og:title" content="RN Agency - Mobile App Development">
+    <meta property="og:description" content="Expert React Native Mobile App Development for iOS & Android.">
+    <meta property="og:image" content="https://yourdomain.com/img/og-image.png">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:type" content="website">
+
+    <title>Contact - React Native Agency</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN for standalone usage) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'hsl(var(--primary) / <alpha-value>)',
+                        background: 'hsl(var(--background) / <alpha-value>)',
+                        foreground: 'hsl(var(--foreground) / <alpha-value>)',
+                        muted: 'hsl(var(--muted) / <alpha-value>)',
+                        'muted-foreground': 'hsl(var(--muted-foreground) / <alpha-value>)',
+                        card: 'hsl(var(--card) / <alpha-value>)',
+                        border: 'hsl(var(--border) / <alpha-value>)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-reverse': 'float-reverse 9s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 7s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'float-reverse': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(20px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Embla Carousel -->
+    <script src="https://unpkg.com/embla-carousel/embla-carousel.umd.js"></script>
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body
+    class="bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary transition-colors duration-300">
+
+
+    <canvas id="bgCanvas"></canvas>
+    <div class="bg-grad-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-md z-50 transition-colors duration-300"
+        aria-label="Main Navigation">
+        <!-- Navbar Background & Shine Container -->
+        <div class="absolute inset-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md -z-10"></div>
+        <div class="navbar-shine absolute inset-0 overflow-hidden pointer-events-none -z-10"></div>
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+
+            <!-- Logo -->
+            <a href="./index.html" class="flex items-center gap-2 group cursor-pointer">
+                <div
+                    class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+                    <i data-lucide="smartphone" class="w-6 h-6"></i>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight">
+                    RN<span class="text-primary">Agency</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="./index.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Home</a>
+                <a href="./about.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">About</a>
+                <a href="./service.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Services</a>
+                <a href="./portfolio.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Portfolio</a>
+                <a href="./blog.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Blog</a>
+                <a href="./process.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Process</a>
+                <a href="./contact.html"
+                    class="text-sm font-medium text-foreground hover:text-primary transition-colors cursor-hover">Contact</a>
+
+                <!-- Theme Toggle Desktop -->
+                <button id="theme-toggle"
+                    class="p-2 rounded-full text-muted-foreground hover:text-primary hover:bg-muted/50 transition-colors cursor-hover"
+                    aria-label="Toggle Theme">
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                </button>
+
+               <a href="tel:+91 97731 96495"
+                    class="flex items-center gap-2 bg-primary  border border-primary text-white font-medium py-2 px-4 rounded-full transition-all hover:scale-105 cursor-hover">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    Call
+                </a>
+
+                <a href="./contact.html"
+                    class="flex items-center gap-2 bg-primary  border border-primary text-white font-medium py-2 px-4 rounded-full hover:bg-primary hover:text-white transition-all hover:scale-105 cursor-hover">
+                    <i data-lucide="message-square-plus" class="w-4 h-4"></i> Get Quote
+                </a>
+
+            </div>
+
+            <!-- Mobile Menu Icons -->
+            <div class="md:hidden flex items-center gap-4">
+
+                <!-- Theme Toggle Mobile -->
+                <button id="theme-toggle-mobile"
+                    class="p-2 rounded-full text-muted-foreground hover:text-primary transition-colors"
+                    aria-label="Toggle Theme">
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                </button>
+
+                <!-- Only Call Icon -->
+                <a href="tel:+91 97731 96495"
+                    class="p-2 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                </a>
+
+                <!-- Hamburger Button -->
+                <button id="menu-btn" class="p-2 text-foreground" aria-label="Toggle Mobile Menu">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-background border-b border-border absolute w-full top-20 left-0 z-40 shadow-lg"
+            aria-label="Mobile Menu">
+
+                       <div class="container mx-auto px-6 py-6 flex flex-col gap-4">
+                <a href="./index.html" class="flex items-center gap-3 text-lg  font-medium hover:text-primary">
+                    <i data-lucide="home" class="w-5 h-5 text-muted-foreground"></i> Home
+                </a>
+                <a href="./about.html" class="flex items-center gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="info" class="w-5 h-5 text-muted-foreground"></i> About
+                </a>
+                <a href="./service.html" class="flex items-center gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="briefcase" class="w-5 h-5 text-muted-foreground"></i> Services
+                </a>
+                <a href="./portfolio.html" class="flex items-center  gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="layers" class="w-5 h-5 text-muted-foreground"></i> Portfolio
+                </a>
+                <a href="./blog.html"
+                    class="flex items-center gap-3  text-lg font-medium hover:text-primary">
+                    <i data-lucide="file-text" class="w-5 h-5 text-muted-foreground"></i> Blog
+                </a>
+                <a href="./process.html" class="flex items-center gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="cpu" class="w-5 h-5 text-muted-foreground"></i> Process
+                </a>
+                <a href="./contact.html" class="flex items-center text-primary gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="mail" class="w-5 h-5 "></i> Contact
+                </a>
+
+                <div class="h-px bg-border my-2"></div>
+
+                <a href="tel:+91 97731 96495"
+                    class="flex items-center justify-center gap-2 bg-primary  border border-primary text-white font-medium py-3 px-4 rounded-full transition-all hover:scale-105 cursor-hover">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    Call
+                </a>
+
+                <a href="./contact.html"
+                    class="flex items-center justify-center gap-2 bg-primary   border border-primary text-white font-medium py-3 px-4 rounded-full hover:bg-primary hover:text-white transition-all hover:scale-105 cursor-hover">
+                    <i data-lucide="message-square-plus" class="w-4 h-4"></i> Get Quote
+                </a>
+            </div>
+        </div>
+    </nav>
+
+        <!-- WhatsApp Floating Button with Hover Tooltip -->
+    <a href="https://wa.me/919773196495" target="_blank" id="whatsappBtn" class="whatsapp-btn group">
+        <i class="fab fa-whatsapp"></i>
+
+        <!-- Tooltip -->
+        <span
+            class="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 text-white text-xs font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-md pointer-events-none">
+            Chat with us
+            <!-- Arrow -->
+            <span class="absolute top-1/2 -right-1 -translate-y-1/2 w-2 h-2 bg-gray-900 rotate-45"></span>
+        </span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-primary text-white p-4 rounded-full shadow-lg 
+           transition-all duration-300 z-[999] glow-btn hidden cursor-hover">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <main class="mx-auto overflow-hidden">
+
+        <!-- Back to Top Button -->
+        <button id="backToTop" class="fixed bottom-6 right-6 bg-primary text-white p-4 rounded-full shadow-lg 
+           transition-all duration-300 z-[99999] glow-btn hidden cursor-hover magnetic-btn">
+            <i class="fas fa-arrow-up text-xl"></i>
+        </button>
+
+        <!-- Header Section with Animated Background -->
+        <section class="min-h-[60vh] py-32 flex items-center justify-center relative overflow-hidden bg-slate-950">
+
+            <!-- Animated Background Blobs -->
+            <div class="absolute inset-0 w-full h-full overflow-hidden z-0">
+                <div
+                    class="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[128px] animate-blob mix-blend-screen">
+                </div>
+                <div
+                    class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] animate-blob animation-delay-2000 mix-blend-screen">
+                </div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500/20 rounded-full blur-[128px] animate-blob animation-delay-4000 mix-blend-screen">
+                </div>
+            </div>
+
+            <!-- Grid Pattern -->
+            <div class="absolute inset-0 opacity-[0.03]"
+                style="background-image: linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px); background-size: 50px 50px;">
+            </div>
+
+            <div class="container mx-auto px-6 text-center z-10 relative">
+                <div class="scroll-reveal fade-up">
+                    <p
+                        class="text-primary font-display text-sm md:text-base font-bold mb-4 uppercase tracking-[0.2em] inline-block border-b border-primary/50 pb-2">
+                        Get in Touch
+                    </p>
+                </div>
+                <h1
+                    class="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight text-white scroll-reveal fade-up delay-100">
+                    Let's Discuss <br /> <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-orange-500 to-purple-600 animate-gradient-x">Your
+                        App Idea</span>
+                </h1>
+                <p
+                    class="text-lg md:text-2xl text-slate-300 max-w-3xl font-sans mx-auto leading-relaxed scroll-reveal fade-up delay-200">
+                    We're ready to partner with you. Fill out the form or use the contact details below to start the
+                    conversation.
+                </p>
+
+                <div class="mt-10 scroll-reveal fade-up delay-300">
+                    <div class="animate-bounce">
+                        <i data-lucide="chevron-down" class="w-8 h-8 text-white/50 mx-auto"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form & Info -->
+        <section class="py-24 bg-background">
+
+            <div id="formPopup" class="fixed top-6 left-1/2 -translate-x-1/2 z-[9999]
+               bg-primary text-white px-6 py-3 rounded-lg shadow-lg 
+               text-lg font-medium opacity-0 pointer-events-none
+               transition-all duration-500">
+                Message Sent Successfully!
+            </div>
+
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+
+                    <!-- Contact Info (Left Side) -->
+                    <div class="space-y-12">
+                        <div class="scroll-reveal fade-up">
+                            <h2 class="text-4xl font-display font-bold text-foreground mb-4">Contact Information</h2>
+                            <p class="text-lg text-muted-foreground leading-relaxed">
+                                Feel free to reach out to us directly via phone or email, or visit our office during
+                                business hours. We are always happy to connect.
+                            </p>
+                        </div>
+
+                        <div class="space-y-6">
+
+                            <!-- Email Card -->
+                            <a href="mailto:info@trentiums.com"
+                                class="scroll-reveal fade-up group bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg border border-border flex items-start gap-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                                <div
+                                    class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                    <i data-lucide="mail" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-foreground mb-1">Email Us</h4>
+                                    <p class="text-muted-foreground text-sm mb-2">For inquiries and support.</p>
+                                    <p class="text-primary font-bold hover:underline cursor-hover">info@trentiums.com
+                                    </p>
+                                </div>
+                            </a>
+
+                            <!-- Call Card -->
+                            <a href="tel:+919773196495"
+                                class="scroll-reveal fade-up delay-100 group bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg border border-border flex items-start gap-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                                <div
+                                    class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                    <i data-lucide="phone" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-foreground mb-1">Call Us</h4>
+                                    <p class="text-muted-foreground text-sm mb-2">Mon - Fri, 10am - 7pm IST.</p>
+                                    <p class="text-primary font-bold hover:underline cursor-hover">+91 97731 96495</p>
+                                </div>
+                            </a>
+
+                            <!-- Visit Card -->
+                            <a href="https://maps.app.goo.gl/rCNv5QeVuYgtMuhx7"
+                                class="scroll-reveal fade-up delay-200 group bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-lg border border-border flex items-start gap-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                                <div
+                                    class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                    <i data-lucide="map-pin" class="w-6 h-6"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-xl text-foreground mb-1">Visit Our Office</h4>
+                                    <p class="text-muted-foreground text-sm mb-2">Main Office Location.</p>
+                                    <address class="not-italic text-primary hover:underline font-bold leading-relaxed">
+                                        4FT One Plus Business Point, Hanspura,<br> Naroda-Dehgam Road, Naroda,
+                                        Ahmedabad,<br> Gujarat 382330
+                                    </address>
+                                </div>
+                            </a>
+
+                            <div class="flex gap-4 mt-2 scroll-reveal fade-up">
+                                <!-- Instagram -->
+                                <a href="https://www.instagram.com/rnagency_solutions/" target="_blank"
+                                    class="group p-3 rounded-full bg-background border border-border shadow-sm flex items-center justify-center 
+                            transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-lg cursor-hover">
+                                    <i data-lucide="instagram"
+                                        class="w-5 h-5 text-muted-foreground transition-all duration-300 group-hover:text-primary"></i>
+                                </a>
+
+                                <!-- Facebook -->
+                                <a href="https://www.facebook.com/profile.php?id=61584216705503" target="_blank"
+                                    class="group p-3 rounded-full bg-background border border-border shadow-sm flex items-center justify-center 
+                            transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-lg cursor-hover">
+                                    <i data-lucide="facebook"
+                                        class="w-5 h-5 text-muted-foreground transition-all duration-300 group-hover:text-primary"></i>
+                                </a>
+
+                                <!-- LinkedIn -->
+                                <a href="https://linkedin.com" target="_blank"
+                                    class="group p-3 rounded-full bg-background border border-border shadow-sm flex items-center justify-center 
+                            transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-primary/20 hover:shadow-lg cursor-hover">
+                                    <i data-lucide="linkedin"
+                                        class="w-5 h-5 text-muted-foreground transition-all duration-300 group-hover:text-primary"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form (Right Side) -->
+                    <div class="scroll-reveal fade-up" style="transition-delay: 0.2s;">
+                        <div
+                            class="group bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-2xl shadow-2xl border border-white/20 backdrop-blur-sm relative transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-1 overflow-hidden">
+
+                            <!-- Animated Top Line -->
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-orange-500 to-primary transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 z-20">
+                            </div>
+
+                            <!-- Corner Accent -->
+                            <div class="absolute -top-3 -right-3 w-10 h-10 bg-primary/20 rounded-full blur-xl"></div>
+
+                            <form id="contact-form" action="#" method="POST" class="space-y-6">
+                                <!-- Row 1: Name & Email -->
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <div>
+                                        <label for="name"
+                                            class="block text-xs font-bold text-foreground mb-1 uppercase tracking-wider">Full
+                                            Name</label>
+                                        <input type="text" id="name" name="name" required
+                                            class="w-full px-3 py-2 bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary focus:border-primary transition-all outline-none text-sm placeholder:text-muted-foreground/70"
+                                            >
+                                    </div>
+
+                                    <div>
+                                        <label for="email"
+                                            class="block text-xs font-bold text-foreground mb-1 uppercase tracking-wider">Email
+                                            Address</label>
+                                        <input type="email" id="email" name="email" required
+                                            class="w-full px-3 py-2 bg-background border border-border rounded-lg focus:ring-1 focus:ring-primary focus:border-primary transition-all outline-none text-sm placeholder:text-muted-foreground/70"
+                                            >
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium text-foreground mb-2">
+                                        Phone Number
+                                    </label>
+                                    <input type="tel" id="phone" name="phone" required class="w-full bg-background px-4 py-3 border border-border rounded-lg 
+                                focus:ring-primary focus:border-primary transition duration-150 cursor-hover"
+                                        >
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-3">Service Needed (Select
+                                        Multiple)</label>
+                                    <div class="flex flex-wrap gap-3" id="service-options">
+                                        <button type="button"
+                                            class="service-btn px-4 py-2 rounded-full text-sm font-medium border border-border bg-background text-muted-foreground hover:border-primary hover:text-white transition-all flex items-center gap-2 group cursor-hover"
+                                            data-value="New React Native App">
+                                            <i data-lucide="check"
+                                                class="w-3 h-3 opacity-0 scale-0 transition-all duration-200 check-icon"></i>
+                                            New React Native App
+                                        </button>
+                                        <button type="button"
+                                            class="service-btn px-4 py-2 rounded-full text-sm font-medium border border-border bg-background text-muted-foreground hover:border-primary hover:text-white transition-all flex items-center gap-2 group cursor-hover"
+                                            data-value="UI/UX Design">
+                                            <i data-lucide="check"
+                                                class="w-3 h-3 opacity-0 scale-0 transition-all duration-200 check-icon"></i>
+                                            UI/UX Design
+                                        </button>
+                                        <button type="button"
+                                            class="service-btn px-4 py-2 rounded-full text-sm font-medium border border-border bg-background text-muted-foreground hover:border-primary hover:text-white transition-all flex items-center gap-2 group cursor-hover"
+                                            data-value="App Audit">
+                                            <i data-lucide="check"
+                                                class="w-3 h-3 opacity-0 scale-0 transition-all duration-200 check-icon"></i>
+                                            App Audit
+                                        </button>
+                                        <button type="button"
+                                            class="service-btn px-4 py-2 rounded-full text-sm font-medium border border-border bg-background text-muted-foreground hover:border-primary hover:text-white transition-all flex items-center gap-2 group cursor-hover"
+                                            data-value="Maintenance">
+                                            <i data-lucide="check"
+                                                class="w-3 h-3 opacity-0 scale-0 transition-all duration-200 check-icon"></i>
+                                            Maintenance
+                                        </button>
+                                        <button type="button"
+                                            class="service-btn px-4 py-2 rounded-full text-sm font-medium border border-border bg-background text-muted-foreground hover:border-primary hover:text-white transition-all flex items-center gap-2 group cursor-hover"
+                                            data-value="Other">
+                                            <i data-lucide="check"
+                                                class="w-3 h-3 opacity-0 scale-0 transition-all duration-200 check-icon"></i>
+                                            Other
+                                        </button>
+                                    </div>
+                                    <input type="hidden" id="selected-services" name="services">
+                                </div>
+                                <div id="other-detail-container"
+                                    class="hidden opacity-0 transition-opacity duration-300">
+                                    <label for="other-detail"
+                                        class="block text-sm font-medium text-foreground mb-2">Please specify 'Other'
+                                        reason</label>
+                                    <textarea id="other-detail" rows="2" class="w-full px-4 py-3 bg-background border border-border rounded-lg 
+                                focus:ring-primary focus:border-primary transition duration-150 
+                                text-foreground placeholder:text-muted-foreground cursor-hover"
+                                        placeholder="Describe your specific requirement..."></textarea>
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-sm font-medium text-foreground mb-2">
+                                        Project Details
+                                    </label>
+                                    <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 bg-background border border-border rounded-lg 
+                                focus:ring-primary focus:border-primary transition duration-150 
+                                text-foreground placeholder:text-muted-foreground cursor-hover"
+                                        placeholder="Briefly describe your project or needs."></textarea>
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between gap-4 py-3">
+                                        <label class="block text-sm font-medium text-foreground">Captcha</label>
+                                        <button type="button" onclick="generateCaptcha()"
+                                            class="text-xs sm:text-sm px-3 py-2 bg-primary/10 text-primary hover:bg-primary hover:text-white border border-primary/20 rounded-lg transition-all cursor-hover flex items-center gap-2">
+                                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                            Refresh
+                                        </button>
+                                    </div>
+
+                                    <div id="captchaQuestion" class="px-4 py-3 bg-gray-200 dark:bg-slate-700 text-foreground font-bold rounded-lg 
+                                select-none text-lg mb-3"></div>
+
+                                    <div id="captchaOptions" class="grid grid-cols-3 gap-3"></div>
+
+                                    <input type="hidden" id="captchaInput">
+                                </div>
+                                <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-semibold py-3 rounded-lg 
+                            transition-transform hover:scale-[1.01] shadow-lg shadow-primary/20 cursor-hover">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section -->
+        <section class="py-12 bg-transparent">
+            <div class="container mx-auto px-6">
+                <div class="scroll-reveal fade-up">
+                    <h3 class="text-3xl font-display font-bold text-center mb-8 text-foreground">Find Our Location</h3>
+                    <a href="https://share.google/891V4VpealBkYALQr" target="_blank" class="block cursor-hover group">
+                        <div class="h-96 rounded-2xl overflow-hidden shadow-2xl border border-white/20 relative">
+                            <iframe
+                                class="w-full h-full filter grayscale contrast-125 group-hover:filter-none transition-all duration-500"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3670.2944033880412!2d72.68178979999999!3d23.0863163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e81067639cbe5%3A0xa75bbf6aa8a2f987!2sTrentium%20React%20Native%20app%20development%20agency!5e0!3m2!1sen!2sin!4v1764237210413!5m2!1sen!2sin"
+                                width="1000" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+                            <!-- Overlay Hint -->
+                            <div
+                                class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center">
+                                <span class="bg-white text-primary px-4 py-2 rounded-full shadow-lg font-bold">Open in
+                                    Maps</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-10">
+        <div class="container mx-auto lg:px-20 lg:gap-2 px-6 grid lg:grid-cols-4 gap-12">
+            <!-- About -->
+            <div class="space-y-4">
+                <!-- Logo -->
+                <a href="./index.html" class="flex items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight">
+                        RN<span class="text-primary">Agency</span>
+                    </span>
+                </a>
+                <p class="text-slate-400 text-sm">
+                    We build high-performance mobile apps with passion and precision for iOS and Android.
+                </p>
+                <div class="flex gap-4 mt-2">
+                    <a href="https://www.facebook.com/profile.php?id=61584216705503" class="hover:text-primary transition-colors cursor-hover"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors cursor-hover"><i
+                            class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors cursor-hover"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/rnagency_solutions/" class="hover:text-primary transition-colors cursor-hover"><i
+                            class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-semibold">Services</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="./service.html" class="hover:text-primary transition-colors cursor-hover">iOS
+                            Development</a></li>
+                    <li><a href="./service.html" class="hover:text-primary transition-colors cursor-hover">Android
+                            Development</a>
+                    </li>
+                    <li><a href="./service.html"
+                            class="hover:text-primary transition-colors cursor-hover">Cross-Platform Apps</a>
+                    </li>
+                    <li><a href="./service.html" class="hover:text-primary transition-colors cursor-hover">UI/UX
+                            Design</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-semibold">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="./about.html" class="hover:text-primary transition-colors cursor-hover">About Us</a>
+                    </li>
+                    <li><a href="./service.html" class="hover:text-primary transition-colors cursor-hover">services</a>
+                    </li>
+                    <li><a href="./portfolio.html"
+                            class="hover:text-primary transition-colors cursor-hover">Portfolio</a></li>
+                    <li><a href="./blog.html" class="hover:text-primary transition-colors cursor-hover">Blog</a></li>
+                    <li><a href="./process.html" class="hover:text-primary transition-colors cursor-hover">Process</a>
+                    </li>
+                    <li><a href="./contact.html" class="hover:text-primary transition-colors cursor-hover">Contact</a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-semibold">Contact</h4>
+                <p class="text-sm text-slate-400">
+                    <i class="fas fa-envelope mr-2"></i>
+                    <a href="mailto:info@trentiums.com"
+                        class="text-slate-400 hover:text-primary font-medium transition-colors cursor-hover">info@trentiums.com</a>
+                </p>
+                <p class="text-sm text-slate-400">
+                    <i class="fas fa-phone mr-2"></i>
+                    <a href="tel:+919773196495"
+                        class="text-slate-400 hover:text-primary font-medium transition-colors cursor-hover">+91
+                        97731 96495</a>
+                </p>
+                <p class="text-sm text-slate-400">
+                    <a href="https://maps.app.goo.gl/rCNv5QeVuYgtMuhx7" class="hover:text-primary cursor-hover">
+                        4FT One Plus Business Point, Hanspura, Naroda-Dehgam Road, Naroda, Ahmedabad, Gujarat 382330
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-12 border-t border-white/20 pt-6 text-center text-sm text-slate-400">
+            &copy; 2025 RN Agency. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>

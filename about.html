@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Top React Native app development company in USA, Germany & UK. Hire expert React Native developers for high-performance mobile apps, UI/UX, migration & enterprise solutions">
+    <meta property="og:title" content="RN Agency - Mobile App Development">
+    <meta property="og:description" content="Expert React Native Mobile App Development for iOS & Android.">
+    <meta property="og:image" content="https://yourdomain.com/img/og-image.png">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:type" content="website">
+
+    <title>React Native App Development Company USA, Germany & UK | Hire React Native Developers</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN for standalone usage) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: 'hsl(var(--primary) / <alpha-value>)',
+                        background: 'hsl(var(--background) / <alpha-value>)',
+                        foreground: 'hsl(var(--foreground) / <alpha-value>)',
+                        muted: 'hsl(var(--muted) / <alpha-value>)',
+                        'muted-foreground': 'hsl(var(--muted-foreground) / <alpha-value>)',
+                        card: 'hsl(var(--card) / <alpha-value>)',
+                        border: 'hsl(var(--border) / <alpha-value>)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-reverse': 'float-reverse 9s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 7s infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'float-reverse': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(20px)' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Embla Carousel -->
+    <script src="https://unpkg.com/embla-carousel/embla-carousel.umd.js"></script>
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body
+    class="bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary transition-colors duration-300">
+
+    <canvas id="bgCanvas"></canvas>
+    <div class="bg-grad-overlay"></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-md z-50 transition-colors duration-300"
+        aria-label="Main Navigation">
+        <!-- Navbar Background & Shine Container -->
+        <div class="absolute inset-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md -z-10"></div>
+        <div class="navbar-shine absolute inset-0 overflow-hidden pointer-events-none -z-10"></div>
+
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
+
+            <!-- Logo -->
+            <a href="./index.html" class="flex items-center gap-2 group cursor-pointer">
+                <div
+                    class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+                    <i data-lucide="smartphone" class="w-6 h-6"></i>
+                </div>
+                <span class="font-display font-bold text-xl tracking-tight">
+                    RN<span class="text-primary">Agency</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="./index.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Home</a>
+                <a href="./about.html"
+                    class="text-sm font-medium text-foreground hover:text-primary transition-colors cursor-hover">About</a>
+                <a href="./service.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Services</a>
+                <a href="./portfolio.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Portfolio</a>
+                <a href="./blog.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Blog</a>
+                <a href="./process.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Process</a>
+                <a href="./contact.html"
+                    class="text-sm font-medium text-muted-foreground hover:text-primary transition-colors cursor-hover">Contact</a>
+
+                <!-- Theme Toggle Desktop -->
+                <button id="theme-toggle"
+                    class="p-2 rounded-full text-muted-foreground hover:text-primary hover:bg-muted/50 transition-colors cursor-hover"
+                    aria-label="Toggle Theme">
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                </button>
+
+                <a href="tel:+91 97731 96495"
+                    class="flex items-center gap-2 bg-primary  border border-primary text-white font-medium py-2 px-4 rounded-full transition-all hover:scale-105 cursor-hover">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    Call
+                </a>
+
+                <a href="./contact.html"
+                    class="flex items-center gap-2 bg-primary  border border-primary text-white font-medium py-2 px-4 rounded-full hover:bg-primary hover:text-white transition-all hover:scale-105 cursor-hover">
+                    <i data-lucide="message-square-plus" class="w-4 h-4"></i> Get Quote
+                </a>
+
+            </div>
+
+            <!-- Mobile Menu Icons -->
+            <div class="md:hidden flex items-center gap-4">
+
+                <!-- Theme Toggle Mobile -->
+                <button id="theme-toggle-mobile"
+                    class="p-2 rounded-full text-muted-foreground hover:text-primary transition-colors"
+                    aria-label="Toggle Theme">
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+                </button>
+
+                <!-- Only Call Icon -->
+                <a href="tel:+91 97731 96495"
+                    class="p-2 rounded-full border border-primary text-primary hover:bg-primary hover:text-white transition">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                </a>
+
+                <!-- Hamburger Button -->
+                <button id="menu-btn" class="p-2 text-foreground" aria-label="Toggle Mobile Menu">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-background border-b border-border absolute w-full top-20 left-0 z-40 shadow-lg"
+            aria-label="Mobile Menu">
+
+            <div class="container mx-auto px-6 py-6 flex flex-col gap-4">
+
+                <a href="./index.html" class="flex items-center gap-3 text-lg  font-medium hover:text-primary">
+                    <i data-lucide="home" class="w-5 h-5 text-muted-foreground"></i> Home
+                </a>
+                <a href="./about.html"
+                    class="flex items-center text-primary gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="info" class="w-5 h-5 "></i> About
+                </a>
+                <a href="./service.html" class="flex items-center gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="briefcase" class="w-5 h-5 text-muted-foreground"></i> Services
+                </a>
+                <a href="./portfolio.html" class="flex items-center gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="layers" class="w-5 h-5 text-muted-foreground"></i> Portfolio
+                </a>
+                <a href="./blog.html" class="flex items-center gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="file-text" class="w-5 h-5 text-muted-foreground"></i> Blog
+                </a>
+                <a href="./process.html" class="flex items-center gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="cpu" class="w-5 h-5 text-muted-foreground"></i> Process
+                </a>
+                <a href="./contact.html" class="flex items-center gap-3 text-lg font-medium hover:text-primary">
+                    <i data-lucide="mail" class="w-5 h-5 text-muted-foreground"></i> Contact
+                </a>
+
+                <div class="h-px bg-border my-2"></div>
+
+                <a href="tel:+91 97731 96495"
+                    class="flex items-center justify-center gap-2 bg-primary dark:bg-slate-800 border border-primary text-white font-medium py-3 px-4 rounded-full transition-all hover:scale-105 cursor-hover">
+                    <i data-lucide="phone" class="w-4 h-4"></i>
+                    Call
+                </a>
+
+                <a href="./contact.html"
+                    class="flex items-center justify-center gap-2 bg-white dark:bg-slate-800 border border-primary text-primary font-medium py-3 px-4 rounded-full hover:bg-primary hover:text-white transition-all hover:scale-105 cursor-hover">
+                    <i data-lucide="message-square-plus" class="w-4 h-4"></i> Get Quote
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- WhatsApp Floating Button with Hover Tooltip -->
+    <a href="https://wa.me/919773196495" target="_blank" id="whatsappBtn" class="whatsapp-btn group">
+        <i class="fab fa-whatsapp"></i>
+
+        <!-- Tooltip -->
+        <span
+            class="absolute right-full mr-3 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-gray-900 text-white text-xs font-medium rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap shadow-md pointer-events-none">
+            Chat with us
+            <!-- Arrow -->
+            <span class="absolute top-1/2 -right-1 -translate-y-1/2 w-2 h-2 bg-gray-900 rotate-45"></span>
+        </span>
+    </a>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-primary text-white p-4 rounded-full shadow-lg 
+           transition-all duration-300 z-[999] glow-btn hidden cursor-hover">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </button>
+
+    <main class="mx-auto overflow-hidden">
+
+        <!-- Back to Top Button -->
+        <button id="backToTop" class="fixed bottom-6 right-6 bg-primary text-white p-4 rounded-full shadow-lg 
+           transition-all duration-300 z-[99999] glow-btn hidden cursor-hover magnetic-btn">
+            <i class="fas fa-arrow-up text-xl"></i>
+        </button>
+
+        <!-- Header Section with Animated Background -->
+        <section class="min-h-[60vh] py-32 flex items-center justify-center relative overflow-hidden bg-slate-950">
+
+            <!-- Animated Background Blobs -->
+            <div class="absolute inset-0 w-full h-full overflow-hidden z-0">
+                <div
+                    class="absolute top-0 left-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[128px] animate-blob mix-blend-screen">
+                </div>
+                <div
+                    class="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/20 rounded-full blur-[128px] animate-blob animation-delay-2000 mix-blend-screen">
+                </div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500/20 rounded-full blur-[128px] animate-blob animation-delay-4000 mix-blend-screen">
+                </div>
+            </div>
+
+            <!-- Grid Pattern -->
+            <div class="absolute inset-0 opacity-[0.03]"
+                style="background-image: linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px); background-size: 50px 50px;">
+            </div>
+
+            <div class="container mx-auto px-6 text-center z-10 relative">
+                <div class="scroll-reveal fade-up">
+                    <p
+                        class="text-primary font-display text-sm md:text-base font-bold mb-4 uppercase tracking-[0.2em] inline-block border-b border-primary/50 pb-2">
+                        About Our Agency
+                    </p>
+                </div>
+                <h1
+                    class="text-3xl md:text-5xl font-display font-bold mb-6 leading-tight text-white scroll-reveal fade-up delay-100">
+                    Building the Future of React Native Apps for <br />
+                    <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-orange-500 to-purple-600 animate-gradient-x">USA,
+                        UK & Germany</span>
+                </h1>
+                <p
+                    class="text-lg md:text-2xl text-slate-300 max-w-3xl font-sans mx-auto leading-relaxed scroll-reveal fade-up delay-200">
+                    RN Agency builds fast, reliable, and visually stunning React Native apps for iOS and Android,
+                    delivering scalable solutions for global clients. </p>
+                <div class="mt-10 scroll-reveal fade-up delay-300">
+                    <div class="animate-bounce">
+                        <i data-lucide="chevron-down" class="w-8 h-8 text-white/50 mx-auto"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section (Hover Cards) -->
+        <section class="relative py-24 z-20 bg-background">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="scroll-reveal scale-up delay-100 group h-full">
+                        <div
+                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-border text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 relative overflow-hidden h-full flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-orange-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500">
+                            </div>
+
+                            <div class="w-20 h-20 mx-auto mb-6 relative shrink-0">
+                                <div
+                                    class="absolute inset-0 rounded-full border-2 border-primary border-dashed animate-spin-slow">
+                                </div>
+                                <div
+                                    class="absolute inset-2 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-3xl overflow-hidden group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                    <i data-lucide="zap" class="w-8 h-8"></i>
+                                </div>
+                            </div>
+
+                            <h3 class="text-2xl font-bold text-foreground mb-3 shrink-0">Cross-Platform</h3>
+                            <p class="text-muted-foreground leading-relaxed flex-grow">We build high-performance,
+                                cross-platform mobile apps using React Native for both iOS and Android, delivering
+                                scalable, user-friendly solutions for clients in USA, UK, and Germany.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="scroll-reveal scale-up delay-200 group h-full">
+                        <div
+                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-border text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 relative overflow-hidden h-full flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500">
+                            </div>
+
+                            <div class="w-20 h-20 mx-auto mb-6 relative shrink-0">
+                                <div
+                                    class="absolute inset-0 rounded-full border-2 border-blue-500 border-dashed animate-spin-slow">
+                                </div>
+                                <div
+                                    class="absolute inset-2 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-500 font-bold text-3xl overflow-hidden group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300">
+                                    <i data-lucide="palette" class="w-8 h-8"></i>
+                                </div>
+                            </div>
+
+                            <h3 class="text-2xl font-bold text-foreground mb-3 shrink-0">Pixel-Perfect</h3>
+                            <p class="text-muted-foreground leading-relaxed flex-grow">Our commitment to UI/UX ensures
+                                every React Native app is visually stunning, highly intuitive, and designed for
+                                scalability and business growth.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="scroll-reveal scale-up delay-300 group h-full">
+                        <div
+                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-border text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 relative overflow-hidden h-full flex flex-col">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-500 to-emerald-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500">
+                            </div>
+
+                            <div class="w-20 h-20 mx-auto mb-6 relative shrink-0">
+                                <div
+                                    class="absolute inset-0 rounded-full border-2 border-green-500 border-dashed animate-spin-slow">
+                                </div>
+                                <div
+                                    class="absolute inset-2 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 font-bold text-3xl overflow-hidden group-hover:bg-green-500 group-hover:text-white transition-colors duration-300">
+                                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                                </div>
+                            </div>
+
+                            <h3 class="text-2xl font-bold text-foreground mb-3 shrink-0">Reliable React Native Apps</h3>
+                            <p class="text-muted-foreground leading-relaxed flex-grow">We build robust and reliable
+                                React Native apps that perform flawlessly on iOS and Android, ensuring consistent
+                                performance, minimal downtime, and a seamless user experience for clients in USA, UK,
+                                and Germany.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why We Chose RN -->
+        <section class="py-20 bg-muted/30 relative overflow-hidden">
+            <!-- Decorative circle -->
+            <div class="absolute -left-20 top-40 w-64 h-64 bg-primary/5 rounded-full blur-3xl animate-pulse-slow"></div>
+
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col lg:flex-row gap-16 items-center">
+
+                    <div class="lg:w-1/2 scroll-reveal slide-right">
+                        <h2 class="text-3xl md:text-5xl font-display font-bold mb-6 text-foreground">Why We Chose <span
+                                class="text-primary decoration-wavy">React Native</span>
+                        </h2>
+                        <p class="text-lg text-muted-foreground mb-8 leading-relaxed">
+                            We chose React Native because it allows us to build high-performance, cross-platform mobile
+                            apps efficiently. With shared codebase for iOS and Android, faster development, and smooth
+                            user experience, we deliver scalable, cost-effective, and robust solutions for clients in
+                            USA, UK, and Germany.
+                        </p>
+
+                        <div class="space-y-6">
+                            <!-- List Item 1 -->
+                            <div class="flex items-start gap-4 group">
+                                <div
+                                    class="mt-1 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <i data-lucide="rocket" class="w-10 h-10"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-foreground ">Faster Time-to-Market</h4>
+                                    <p class="text-muted-foreground">We use React Native to deliver high-quality mobile
+                                        apps faster on iOS and Android, helping businesses gain a competitive edge in
+                                        USA, UK, and Germany.</p>
+                                </div>
+                            </div>
+
+                            <!-- List Item 2 -->
+                            <div class="flex items-start gap-4 group">
+                                <div
+                                    class="mt-1 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <i data-lucide="cpu" class="w-10 h-10"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-foreground mb-1">Native Performance</h4>
+                                    <p class="text-muted-foreground">Our React Native apps compile to true native UI
+                                        components.</p>
+                                </div>
+                            </div>
+
+                            <!-- List Item 3 -->
+                            <div class="flex items-start gap-4 group">
+                                <div
+                                    class="mt-1 w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                                    <i data-lucide="refresh-cw" class="w-10 h-10"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold text-foreground mb-1">Simplified Maintenance</h4>
+                                    <p class="text-muted-foreground">With React Native, updates and new features can be
+                                        deployed simultaneously across iOS.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 scroll-reveal slide-left delay-200 w-full">
+                        <div class="relative">
+                            <div class="absolute inset-0 bg-primary/20 transform rotate-6 rounded-2xl z-0"></div>
+                            <div class="absolute inset-0 bg-slate-800/20 transform -rotate-3 rounded-2xl z-0"></div>
+                            <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl group">
+                                <img src="./img/about.png"
+                                    alt="Illustration of mobile devices running code from a single source"
+                                    class="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60 group-hover:opacity-40 transition-opacity">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leadership -->
+        <section class="py-24 relative">
+            <div class="absolute right-0 top-20 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl -z-10 animate-float-slow">
+            </div>
+
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16 scroll-reveal fade-up">
+                    <h2 class="text-2xl md:text-3xl font-display font-bold mb-4 text-foreground">Meet the Visionaries
+                        Driving Global React Native Innovation
+                    </h2>
+                    <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                        Discover the experts behind React Native Agency, shaping the future of high-performance,
+                        cross-platform React Native apps. Our leadership combines technical mastery, creative design,
+                        and strategic insight to deliver scalable, user-friendly mobile solutions that empower
+                        businesses in USA, UK, and Germany to grow and stay ahead in the digital world.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Team Member 1 -->
+                    <div class="scroll-reveal fade-up delay-100 group h-full">
+                        <div
+                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-border text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 relative overflow-hidden h-full flex flex-col justify-between">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-orange-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500">
+                            </div>
+
+                            <div class="w-full flex-grow flex flex-col items-center">
+                                <div class="w-28 h-28 mx-auto mb-6 relative">
+                                    <div
+                                        class="absolute inset-0 rounded-full border-2 border-primary border-dashed animate-spin-slow">
+                                    </div>
+                                    <div
+                                        class="absolute inset-2 bg-primary/10 rounded-full flex items-center justify-center text-primary font-bold text-3xl overflow-hidden group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                                        SK
+                                    </div>
+                                </div>
+
+                                <h3 class="text-2xl font-bold text-foreground">Sagar khatri</h3>
+                                <p class="text-primary font-medium mb-4">CEO & Strategy Lead</p>
+                                <p class="text-sm text-muted-foreground mb-6">With 15+ years of experience building
+                                    successful tech products, Jane Doe leads our React Native projects and oversees all
+                                    client strategies for scalable, high-performance apps in USA, UK, and Germany.</p>
+                            </div>
+
+                            <div
+                                class="flex justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0 mt-auto">
+                                <a href="#" class="text-muted-foreground hover:text-primary"><i
+                                        class="fab fa-linkedin text-xl"></i></a>
+                                <a href="#" class="text-muted-foreground hover:text-primary"><i
+                                        class="fab fa-twitter text-xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 2 -->
+                    <div class="scroll-reveal fade-up delay-200 group h-full">
+                        <div
+                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-border text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 relative overflow-hidden h-full flex flex-col justify-between">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-cyan-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500">
+                            </div>
+
+                            <div class="w-full flex-grow flex flex-col items-center">
+                                <div class="w-28 h-28 mx-auto mb-6 relative">
+                                    <div
+                                        class="absolute inset-0 rounded-full border-2 border-blue-500 border-dashed animate-spin-slow">
+                                    </div>
+                                    <div
+                                        class="absolute inset-2 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-500 font-bold text-3xl overflow-hidden group-hover:bg-blue-500 group-hover:text-white transition-colors duration-300">
+                                        BR
+                                    </div>
+                                </div>
+
+                                <h3 class="text-2xl font-bold text-foreground">Bhavesh Raval</h3>
+                                <p class="text-blue-500 font-medium mb-4">Head of App Development</p>
+                                <p class="text-sm text-muted-foreground mb-6">As a core contributor to open-source React
+                                    Native projects, Jane Doe is the architect behind our high-speed, high-performance
+                                    mobile apps for clients in USA, UK, and Germany.</p>
+                            </div>
+
+                            <div
+                                class="flex justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0 mt-auto">
+                                <a href="#" class="text-muted-foreground hover:text-blue-500"><i
+                                        class="fab fa-linkedin text-xl"></i></a>
+                                <a href="#" class="text-muted-foreground hover:text-blue-500"><i
+                                        class="fab fa-github text-xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Member 3 -->
+                    <div class="scroll-reveal fade-up delay-300 group h-full">
+                        <div
+                            class="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-border text-center transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 relative overflow-hidden h-full flex flex-col justify-between">
+                            <div
+                                class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-500 to-emerald-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500">
+                            </div>
+
+                            <div class="w-full flex-grow flex flex-col items-center">
+                                <div class="w-28 h-28 mx-auto mb-6 relative">
+                                    <div
+                                        class="absolute inset-0 rounded-full border-2 border-green-500 border-dashed animate-spin-slow">
+                                    </div>
+                                    <div
+                                        class="absolute inset-2 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 font-bold text-3xl overflow-hidden group-hover:bg-green-500 group-hover:text-white transition-colors duration-300">
+                                        HB
+                                    </div>
+                                </div>
+
+                                <h3 class="text-2xl font-bold text-foreground">Hetvi Barot</h3>
+                                <p class="text-green-500 font-medium mb-4">Lead UI/UX Designer</p>
+                                <p class="text-sm text-muted-foreground mb-6">Jane Doe specializes in mobile
+                                    accessibility and designing high-conversion React Native user interfaces for
+                                    seamless experiences on iOS and Android in USA, UK, and Germany.</p>
+                            </div>
+
+                            <div
+                                class="flex justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0 mt-auto">
+                                <a href="#" class="text-muted-foreground hover:text-green-500"><i
+                                        class="fab fa-linkedin text-xl"></i></a>
+                                <a href="#" class="text-muted-foreground hover:text-green-500"><i
+                                        class="fab fa-dribbble text-xl"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEO Content Section -->
+        <section id="global-expertise" class="py-24 bg-muted/30 relative overflow-hidden">
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="text-center mb-16 ">
+                    <h2 class="scroll-reveal fade-up text-3xl md:text-5xl font-display font-bold mb-6 text-foreground">
+                        React Native App Development  <br class="hidden md:block" />
+                        USA, Germany & UK -
+                        <span class="text-primary"> Hire Expert Developers</span>
+                    </h2>
+                </div>
+
+                <!-- Simple Text Content (Paragraphs) -->
+                <div class="max-w-4xl mx-auto space-y-12 ">
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Leading React Native App
+                            Develoscroll-reveal fade-up pment Company in USA, Germany & UK</h3>
+                        <p class="text-lg text-muted-foreground leading-relaxed scroll-reveal fade-up">
+                            As a top React Native app development company in USA, Germany & UK, our agency builds
+                            high-performance mobile applications designed for global users. Being a leading React Native
+                            app development company in USA, Germany & UK, we ensure every mobile app delivers fast load
+                            time, native-like speed, and scalable architecture. Businesses across the USA, Germany, and
+                            UK trust our React Native app development expertise for creating world-class cross-platform
+                            apps tailored for their markets. </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Expert React Native Developers in USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                           We provide highly skilled React Native developers in USA, Germany & UK who specialize in building modern, scalable mobile applications. Our React Native developers in USA, Germany & UK follow international coding standards, advanced architecture patterns, and performance-driven development. With deep technical knowledge, our React Native developers in USA, Germany & UK deliver projects faster, smoother, and with long-term maintainability.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Top React Native Development Services USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                           Our agency offers premium React Native development services USA, Germany & UK to support startups, enterprises, and global brands. Through our React Native development services USA, Germany & UK, clients get full-cycle solutions including UI/UX, development, migration, testing, and maintenance. Our React Native development services USA, Germany & UK ensure speed, performance, and cost-efficient app delivery.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Cross-Platform Mobile App Development with React Native USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                            We specialize in cross-platform mobile app development with React Native USA, Germany & UK, enabling businesses to run their apps smoothly on iOS and Android using a single codebase. Our cross-platform mobile app development with React Native USA, Germany & UK reduces development cost, speeds up delivery, and enhances consistency across devices. Companies targeting the USA, Germany, and UK use our cross-platform React Native solutions for maximum reach.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">React Native UI/UX Design Agency USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                           As a premium React Native UI/UX design agency USA, Germany & UK, we craft pixel-perfect, visually rich mobile interfaces. Our React Native UI/UX design agency USA, Germany & UK focuses on clean structure, intuitive navigation, and high engagement. Whether it’s for American markets, German enterprises, or UK startups, our React Native UI/UX design agency USA, Germany & UK builds designs users love.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">High-Performance React Native App Development USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                           Our team delivers high-performance React Native app development USA, Germany & UK optimized for speed and stability. Every project created under high-performance React Native app development USA, Germany & UK includes faster load times, improved FPS, smooth animations, and optimized backend API handling. Brands choose our high-performance React Native app development USA, Germany & UK for premium quality.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">React Native Migration & Modernization Services USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                            We offer seamless React Native migration & modernization services USA, Germany & UK, helping companies upgrade from outdated native apps. Through our React Native migration & modernization services USA, Germany & UK, businesses reduce maintenance cost, unify codebases, and adopt future-ready technologies. This migration process is designed for companies targeting USA, Germany, and UK markets.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Enterprise React Native App Development USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                           As experts in enterprise React Native app development USA, Germany & UK, we build secure, scalable, and compliance-ready apps. Our enterprise React Native app development USA, Germany & UK includes GDPR compliance, HIPAA security, and advanced authentication. Big organizations across the USA, Germany, and UK rely on our enterprise React Native app development for long-term digital transformation.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">React Native Consulting Services USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                           Our React Native consulting services USA, Germany & UK guide businesses in architecture planning, technology decisions, and scaling strategies. With React Native consulting services USA, Germany & UK, companies get clarity on UI/UX, backend, integration, performance, and deployment. We help USA, Germany, and UK businesses build long-term, future-proof mobile app systems.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">React Native Maintenance & Support USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                           We provide reliable React Native maintenance & support USA, Germany & UK to ensure apps stay updated and bug-free. Our React Native maintenance & support USA, Germany & UK includes version upgrades, crash fixes, optimization, monitoring, and long-term care. Businesses across USA, Germany, and UK fully depend on our maintenance services for performance stability.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Why We Are the Best React Native App Development Company USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                           We are recognized as the best React Native app development company USA, Germany & UK because of our engineering quality, advanced design approach, and global standards. As the best React Native app development company USA, Germany & UK, we ensure scalability, security, and long-term performance. Startups, SMEs, and enterprise clients trust us as their best React Native development partner across these three regions.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Hire React Native Developers USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                          Businesses can easily hire React Native developers USA, Germany & UK from our agency. Companies hire React Native developers USA, Germany & UK to scale their projects, migrate legacy systems, or build new apps faster. Whether remote or dedicated, our hire React Native developers USA, Germany & UK service offers top talent for long-term development.
+                        </p>
+                    </div>
+
+                     <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Our Mission as a React Native App Development Company USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                          Our mission as a React Native app development company USA, Germany & UK is to create digital solutions that empower global businesses. As a mission-driven React Native app development company USA, Germany & UK, we focus on quality, innovation, and user satisfaction. Every app we build supports business growth in USA, Germany, and UK markets.
+                        </p>
+                    </div>
+
+                     <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Future-Ready React Native Development Agency USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                          We are a forward-thinking React Native development agency USA, Germany & UK delivering future-ready applications. Businesses choose our React Native development agency USA, Germany & UK for modern architecture, cloud-native features, automation, and long-term scalability. Our React Native development agency USA, Germany & UK stays upgraded with latest trends and technologies.
+                        </p>
+                    </div>
+
+                     <div>
+                        <h3 class="scroll-reveal fade-up text-2xl font-display font-bold text-foreground mb-3">Your Trusted Partner for React Native Apps in USA, Germany & UK</h3>
+                        <p class="scroll-reveal fade-up text-lg text-muted-foreground leading-relaxed">
+                         We proudly stand as the most trusted partner for React Native apps in USA, Germany & UK. Companies seeking reliable development for React Native apps in USA, Germany & UK consistently choose us for our precision, performance, and global expertise. Our partnership approach ensures continuous growth in USA, Germany, and UK markets.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-24 bg-muted/20">
+            <div class="container mx-auto px-6 max-w-4xl">
+                <div class="text-center mb-16 scroll-reveal fade-up">
+                    <h2 class="text-3xl md:text-5xl font-display font-bold mb-6 text-foreground">Frequently Asked
+                        Questions</h2>
+                    <p class="text-muted-foreground">Everything you need to know about our services.</p>
+                </div>
+                <div class="space-y-4">
+
+                    <div
+                        class="scroll-reveal fade-up faq-item bg-white dark:bg-slate-800 border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <button
+                            class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="text-lg font-medium text-foreground">Why choose React Native over native
+                                development?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-muted-foreground transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content px-6">
+                            <p class="text-muted-foreground leading-relaxed pb-6">React Native allows for up to 90% code
+                                reuse between iOS and Android, significantly reducing development time and cost while
+                                maintaining native performance.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="scroll-reveal fade-up faq-item bg-white dark:bg-slate-800 border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <button
+                            class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="text-lg font-medium text-foreground">How much does it cost to build an
+                                app?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-muted-foreground transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content px-6">
+                            <p class="text-muted-foreground leading-relaxed pb-6">Costs vary depending on complexity,
+                                features, and design. We offer a free consultation to provide a tailored quote for your
+                                specific needs.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="scroll-reveal fade-up faq-item bg-white dark:bg-slate-800 border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <button
+                            class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="text-lg font-medium text-foreground">Do you provide post-launch support?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-muted-foreground transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content px-6">
+                            <p class="text-muted-foreground leading-relaxed pb-6">Yes, we offer comprehensive
+                                maintenance packages including bug fixes, OS updates, and feature enhancements to ensure
+                                your app stays performant.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="scroll-reveal fade-up faq-item bg-white dark:bg-slate-800 border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <button
+                            class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="text-lg font-medium text-foreground">How long does it take to build an
+                                app?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-muted-foreground transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content px-6">
+                            <p class="text-muted-foreground leading-relaxed pb-6">A typical project takes 3-6 months. We
+                                break development into 2-week sprints so you can see progress and provide feedback
+                                regularly.</p>
+                        </div>
+                    </div>
+
+                    <div
+                        class="scroll-reveal fade-up faq-item bg-white dark:bg-slate-800 border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <button
+                            class="w-full flex items-center justify-between p-6 text-left focus:outline-none faq-btn">
+                            <span class="text-lg font-medium text-foreground">Can you migrate my existing app to React
+                                Native?</span>
+                            <i data-lucide="chevron-down"
+                                class="w-5 h-5 text-muted-foreground transition-transform duration-300"></i>
+                        </button>
+                        <div class="accordion-content px-6">
+                            <p class="text-muted-foreground leading-relaxed pb-6">Absolutely. We have extensive
+                                experience in porting legacy native apps or hybrid apps to React Native for better
+                                performance and maintainability.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-20 px-6">
+            <div class="container mx-auto">
+                <div
+                    class="scroll-reveal scale-up relative rounded-3xl overflow-hidden shadow-2xl bg-primary text-white p-8 md:p-16 text-center group cursor-hover magnetic-btn">
+
+                    <!-- Animated Shine Background -->
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-primary via-orange-500 to-primary bg-[length:200%_auto] animate-gradient-x opacity-90">
+                    </div>
+                    <div
+                        class="absolute -top-24 -left-24 w-64 h-64 bg-white/20 rounded-full blur-3xl animate-float-slow">
+                    </div>
+                    <div
+                        class="absolute -bottom-24 -right-24 w-64 h-64 bg-white/20 rounded-full blur-3xl animate-float-reverse">
+                    </div>
+
+                    <div class="relative z-10">
+                        <h2 class="text-2xl md:text-5xl font-display font-bold mb-4 md:mb-6 leading-tight">
+                            Ready to Build Your App?
+                        </h2>
+                        <p
+                            class="text-sm md:text-xl mb-8 md:mb-10 opacity-90 font-sans max-w-2xl mx-auto leading-relaxed">
+                            Let’s explore how React Native can turn your business goals into high-performance,
+                            cross-platform mobile apps for clients in USA, UK, and Germany.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6">
+                            <a href="/contact.html"
+                                class="w-full sm:w-auto h-12 md:h-16 flex items-center justify-center bg-white text-primary font-bold text-sm md:text-lg px-6 md:px-10 rounded-full hover:scale-105 transition-transform shadow-lg cursor-hover whitespace-nowrap">
+                                Get a Free Consultation
+                            </a>
+                            <a href="tel:+919773196495"
+                                class="w-full sm:w-auto h-12 md:h-16 flex items-center justify-center gap-3 bg-white/10 border border-white/20 text-white font-bold text-sm md:text-lg px-6 md:px-10 rounded-full hover:bg-white/20 transition-all shadow-lg cursor-hover backdrop-blur-md whitespace-nowrap">
+                                <div
+                                    class="w-8 h-8 md:w-10 md:h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm flex-shrink-0">
+                                    <i data-lucide="phone" class="w-4 h-4 md:w-5 md:h-5"></i>
+                                </div>
+                                +91 97731 96495
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-white py-10">
+        <div class="container mx-auto lg:px-20 lg:gap-2 px-6 grid lg:grid-cols-4 gap-12">
+            <!-- About -->
+            <div class="space-y-4">
+                <!-- Logo -->
+                <a href="./index.html" class="flex items-center gap-2 group cursor-pointer">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl tracking-tight">
+                        RN<span class="text-primary">Agency</span>
+                    </span>
+                </a>
+                <p class="text-slate-400 text-sm">
+                    We build high-performance mobile apps with passion and precision for iOS and Android.
+                </p>
+                <div class="flex gap-4 mt-2">
+                    <a href="https://www.facebook.com/profile.php?id=61584216705503" class="hover:text-primary transition-colors"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/rnagency_solutions/" class="hover:text-primary transition-colors"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-semibold">Services</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="./service.html" class="hover:text-primary transition-colors">iOS Development</a></li>
+                    <li><a href="./service.html" class="hover:text-primary transition-colors">Android Development</a>
+                    </li>
+                    <li><a href="./service.html" class="hover:text-primary transition-colors">Cross-Platform Apps</a>
+                    </li>
+                    <li><a href="./service.html" class="hover:text-primary transition-colors">UI/UX Design</a></li>
+                </ul>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-semibold">Quick Links</h4>
+                <ul class="space-y-2 text-sm text-slate-400">
+                    <li><a href="./about.html" class="hover:text-primary transition-colors">About Us</a></li>
+                    <li><a href="./service.html" class="hover:text-primary transition-colors">services</a></li>
+                    <li><a href="./portfolio.html" class="hover:text-primary transition-colors">Portfolio</a></li>
+                    <li><a href="./blog.html" class="hover:text-primary transition-colors">Blog</a></li>
+                    <li><a href="./process.html" class="hover:text-primary transition-colors">Process</a></li>
+                    <li><a href="./contact.html" class="hover:text-primary transition-colors">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact -->
+            <div class="space-y-4">
+                <h4 class="text-lg font-semibold">Contact</h4>
+                <p class="text-sm text-slate-400">
+                    <i class="fas fa-envelope mr-2"></i>
+                    <a href="mailto:info@trentiums.com"
+                        class="text-slate-400 hover:text-primary font-medium transition-colors">info@trentiums.com</a>
+                </p>
+                <p class="text-sm text-slate-400">
+                    <i class="fas fa-phone mr-2"></i>
+                    <a href="tel:+919773196495"
+                        class="text-slate-400 hover:text-primary font-medium transition-colors">+91
+                        97731 96495</a>
+                </p>
+                <p class="text-sm text-slate-400">
+                    <a href="https://maps.app.goo.gl/rCNv5QeVuYgtMuhx7" class="hover:text-primary">
+                        4FT One Plus Business Point, Hanspura, Naroda-Dehgam Road, Naroda, Ahmedabad, Gujarat 382330
+                    </a>
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-12 border-t border-white/20 pt-6 text-center text-sm text-slate-400">
+            &copy; 2025 RN Agency. All rights reserved.
+        </div>
+    </footer>
+
+
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>
