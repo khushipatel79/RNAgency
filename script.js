@@ -927,12 +927,6 @@ if (form) {
             if (error) error.remove();
         }
 
-        // Message Validation
-        if (message.value.trim().length < 10) {
-            showError(message, "Message must be at least 10 characters.");
-            valid = false;
-        } else removeError(message);
-
         // Captcha Validation
         if (captchaInput.value !== correctCaptcha) {
             showError(captchaInput, "Wrong selection. Try again.");
